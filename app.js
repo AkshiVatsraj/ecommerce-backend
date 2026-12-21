@@ -1,0 +1,54 @@
+//const sequelize = require('./config/database');
+//const User = require("./models/UserModel");
+const express = require("express");
+//const userRoutes = require('./routes/userRoutes');
+//const attendanceRoutes = require('./routes/attendanceRoutes')
+//const {User, Attendance} = require('./associations/assoications.js')
+
+//ecommerce db
+const sequelize = require('./config/eCommercedb.js');
+const {User, Category, Product, Cart, Address, Order} = require("./associations/associations.js")
+const eComRoutes = require('./routes/ecommerceRoutes.js')
+const cors = require('cors')
+const path = require('path')
+
+const app = express();
+const port = 8082;
+
+app.use(cors({
+  origin: 'http://localhost:5173',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true // Include this if you send cookies or auth headers
+}));
+
+app.use('/public', express.static(path.join(__dirname, 'public')));
+
+app.use(express.json());
+//app.use('/api', userRoutes);
+//app.use('/api', attendanceRoutes);
+
+app.use('/api', eComRoutes);
+
+async function connectDb() {
+    try {
+        await sequelize.authenticate();
+        console.log('db connected successfully!');
+
+        //console.log('Registered models:', Object.keys(sequelize.models));
+
+        await sequelize.sync();
+        console.log('all tables created');
+
+        app.listen(port, () => {
+            console.log(`Server running on port ${port}`);
+        });
+    } catch (error) {
+        console.error("db connection failed: ", error);
+    }
+}
+
+
+
+//console.log('app loaded');
+connectDb();
