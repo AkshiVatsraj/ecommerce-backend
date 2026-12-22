@@ -1,13 +1,15 @@
 const cartModel = require('../models/Cart');
 const Products = require('../models/Products');
 const {Sequelize} = require('sequelize')
+const { validate: uuidValidate } = require ('uuid');
 
 const getCart = async (req, res) => {
     try {
-        const user_id = Number(req.params.id);
-        if (!Number.isInteger(user_id) || user_id <= 0) {
+        // const user_id = Number(req.params.id);
+        const user_id = req.params.id;
+        if (!uuidValidate(user_id)) {
             return res.status(400).json({
-                message: 'Invalid cart ID'
+                message: 'Invalid user ID'
             });
         }
 
@@ -63,12 +65,19 @@ const addCart = async (req, res) => {
 
 const updateCart = async (req, res) => {
     try {
-        const id = Number(req.params.id);
-        if (!Number.isInteger(id) || id <= 0) {
+        //const id = Number(req.params.id);
+        // if (!Number.isInteger(id) || id <= 0) {
+        //     return res.status(400).json({
+        //         message: 'Invalid cart ID'
+        //     });
+        // }
+        const id = req.params.id;
+        if (!uuidValidate(id)) {
             return res.status(400).json({
                 message: 'Invalid cart ID'
             });
         }
+
         const { quantity } = req.body;
         const result = await cartModel.update({ quantity },
             { where: { id: id } });
@@ -86,12 +95,21 @@ const updateCart = async (req, res) => {
 
 const deleteCart = async (req, res) => {
     try {
-        const id = Number(req.params.id);
-        if (!Number.isInteger(id) || id <= 0) {
+        // const id = Number(req.params.id);
+        // if (!Number.isInteger(id) || id <= 0) {
+        //     return res.status(400).json({
+        //         message: 'Invalid cart ID'
+        //     });
+        // }
+
+        //UUID
+        const id = req.params.id;
+        if (!uuidValidate(id)) {
             return res.status(400).json({
                 message: 'Invalid cart ID'
             });
         }
+        
         const result = cartModel.update({ isActive: 0 },
             {
                 where: { id: id }

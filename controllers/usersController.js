@@ -49,7 +49,7 @@ async function login(req, res) {
         //attributes: ["id", "name", "email", "password"],
         where: { email: email }
     });
-    console.log(rows);
+    //console.log(rows);
     try {
         if (!rows || rows.length === 0) {
             return res.status(404).json({
@@ -71,7 +71,7 @@ async function login(req, res) {
             //console.log('otherData', otherData);
             const { password: userPassword, created_at, ...userdata } = rows.toJSON();
             const data = { userdata };
-            console.log('data', data);
+            //console.log('data', data);
             const token = jwt.sign(data, jwtSecretKey, { expiresIn: "24hr" }); //minute -m
             res.status(200).json({ token, data });
         }

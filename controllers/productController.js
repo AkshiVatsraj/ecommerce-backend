@@ -1,6 +1,7 @@
 const products = require('../models/Products')
 const { Sequelize } = require('sequelize')
 const { Op } = require('sequelize');
+const { validate: uuidValidate } = require('uuid');
 
 const getProducts = async (req, res) => {
     try {
@@ -63,10 +64,22 @@ const getFilteredProducts = async (req, res) => {
             //productsWhere.name = name;
             conditions.push({ name });
         }
+        // if (category_id !== undefined && category_id !== null && category_id !== '') {
+        //     //productsWhere.category_id = category_id;
+        //     conditions.push({ category_id });
+        // }
+
         if (category_id !== undefined && category_id !== null && category_id !== '') {
-            //productsWhere.category_id = category_id;
-            conditions.push({ category_id });
+            if (!uuidValidate(category_id)) {
+                return res.status(400).json({
+                    message: "Invalid Category ID"
+                });
+            }
+            conditions.push({
+                category_id: category_id
+            });
         }
+        
         if (price !== undefined && price !== null && price !== '') {
             // productsWhere.price = price;
             conditions.push({ price: Number(price) });

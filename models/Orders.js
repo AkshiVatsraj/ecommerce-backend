@@ -3,16 +3,28 @@ const sequelize = require('../config/eCommercedb')
 
 const Orders = sequelize.define("Orders",{
     id:{
-        type: DataTypes.INTEGER,
+        //type: DataTypes.INTEGER,
+        type: DataTypes.UUID,
+        defaultValue: DataTypes.UUIDV4,
         primaryKey: true,
-        autoIncrement: true
+        //autoIncrement: true
     },
     user_id: {
-        type: DataTypes.INTEGER,
+        //type: DataTypes.INTEGER,
+        type: DataTypes.UUID,
+        references: {
+        model: 'users',
+        key: 'id'
+    },
         allowNull: false
     },
     address_id: {
-        type: DataTypes.INTEGER,
+        //type: DataTypes.INTEGER,
+        type: DataTypes.UUID,
+        references: {
+        model: 'addresses',
+        key: 'id'
+    },
         allowNull: false
     },
     products:{

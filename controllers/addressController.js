@@ -1,4 +1,5 @@
 const addressModel = require("../models/Addresses")
+const { validate: uuidValidate } = require ('uuid');
 
 const addAddress = async (req, res) => {
     try {
@@ -19,7 +20,14 @@ const addAddress = async (req, res) => {
 
 const getAddress = async (req, res) => {
     try {
-        const user_id = Number(req.params.id);
+        // const user_id = Number(req.params.id);
+        const user_id = req.params.id;
+        if (!uuidValidate(user_id)) {
+            return res.status(400).json({
+                message: 'Invalid user ID'
+            });
+        }
+
         const rows = await addressModel.findOne(
             { where: { user_id : user_id }
     });
