@@ -6,6 +6,7 @@ const userMiddleware = require('../middleware/authMiddleware/authMiddleware.js')
 const addressController = require('../controllers/addressController.js')
 const cartController = require('../controllers/cartController.js')
 const orderController = require('../controllers/orderController.js')
+const invoiceController = require('../controllers/invoiceController.js')
 
 const router = express.Router();
 
@@ -30,8 +31,13 @@ router.put("/userData/deleteCart/:id", userMiddleware.validateToken, cartControl
 router.get("/userData/getOrder/:id", userMiddleware.validateToken, orderController.getOrders);
 router.post("/userData/addOrder", userMiddleware.validateToken, orderController.addOrders);
 router.put("/userData/deleteOrder/:id", userMiddleware.validateToken, orderController.deleteOrder);
+router.post("/userData/sendInvoiceMail/:id", userMiddleware.validateToken, orderController.sendEmailPDF);
+router.get("/userData/downloadInvoice/:id", userMiddleware.validateToken, orderController.downloadInvoice);
 
 //filter products
 router.get("/userData/filterProducts", productController.getFilteredProducts);
+
+//order invoice
+router.get("/userData/downloadInvoice/:id", userMiddleware.validateToken, invoiceController.downloadInvoice);
 
 module.exports = router;

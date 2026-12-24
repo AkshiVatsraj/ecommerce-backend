@@ -42,10 +42,13 @@ const Orders = sequelize.define("Orders",{
     },
     is_active:{
         type: DataTypes.BOOLEAN
+    },
+    invoice:{
+        type: DataTypes.STRING
     }
 },
 {
-  tableName: 'Orders',
+  tableName: 'orders',
   timestamps: false
 //   createdAt: 'created_at',
 //   updatedAt: false,

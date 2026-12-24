@@ -10,10 +10,14 @@ const sequelize = require('./config/eCommercedb.js');
 const { User, Category, Product, Cart, Address, Order } = require("./associations/associations.js")
 const eComRoutes = require('./routes/ecommerceRoutes.js')
 const cors = require('cors')
-const path = require('path')
+const path = require('path');
+const dotenv = require('dotenv');
+const sendEmail = require('./services/emailService.js')
 
 const app = express();
 const port = 8082;
+
+dotenv.config();
 
 app.use(cors({
     origin: 'http://localhost:5173',
@@ -48,7 +52,17 @@ const startServer = async () => {
 
 startServer();
 
+// async function testEmail() {
 
+//     await sendEmail(
+//         "abc.com",
+//         "Welcome!",
+//         "<h2>Welcome to our E-commerce website!</h2><p>Your registration was successful.</p>"
+//     );
+
+// }
+
+// testEmail();
 // async function connectDb() {
 //     try {
 //         await sequelize.authenticate();
@@ -59,9 +73,9 @@ startServer();
 //         await sequelize.sync();
 //         console.log('all tables created');
 
-        // app.listen(port, () => {
-        //     console.log(`Server running on port ${port}`);
-        // });
+// app.listen(port, () => {
+//     console.log(`Server running on port ${port}`);
+// });
 //     } catch (error) {
 //         console.error("db connection failed: ", error);
 //     }
